@@ -1,0 +1,35 @@
+# Baut, testet und veröffentlicht die EXE, sobald ein Versions-Tag wie "v1.0.0" hochgeladen wird.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Build and test
+        shell: cmd
+        run: .\build.cmd
+
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $notes = @"
+          Modern Calculator for Windows 10 (version 1903 or later) and Windows 11.
+
+          **Download ``ModernCalculator.exe`` below and double-click it.** No installation needed.
+
+          The file is not code-signed, so Windows SmartScreen may show a warning on first start.
+          Choose **More info > Run anyway** to open it.
+          "@
+          gh release create $env:GITHUB_REF_NAME dist/ModernCalculator.exe --title "Modern Calculator $($env:GITHUB_REF_NAME.TrimStart('v'))" --notes $notes
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
