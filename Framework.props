@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Erlaubt das Kompilieren ohne Visual Studio: Fehlt das ".NET Framework 4.8 Developer Pack",
+     werden die in Windows enthaltenen Assemblies als Referenz verwendet. -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>5</LangVersion>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <FrameworkReferenceDir>$(MSBuildProgramFiles32)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8</FrameworkReferenceDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="!Exists('$(FrameworkReferenceDir)\mscorlib.dll')">
+    <FrameworkPathOverride>$(WINDIR)\Microsoft.NET\Framework64\v4.0.30319</FrameworkPathOverride>
+    <AssemblySearchPaths>$(FrameworkPathOverride);$(FrameworkPathOverride)\WPF;{HintPathFromItem};{RawFileName}</AssemblySearchPaths>
+  </PropertyGroup>
+</Project>

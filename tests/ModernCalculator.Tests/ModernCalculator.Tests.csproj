@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <Platform Condition="'$(Platform)' == ''">AnyCPU</Platform>
+    <ProjectGuid>{6B0E0F0B-5C7F-4C55-9C1E-7D5E1B6B2A02}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>ModernCalculator.Tests</RootNamespace>
+    <AssemblyName>ModernCalculator.Tests</AssemblyName>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <Optimize Condition="'$(Configuration)' == 'Release'">true</Optimize>
+    <DebugType>pdbonly</DebugType>
+  </PropertyGroup>
+  <Import Project="..\..\Framework.props" />
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <!-- Die Logik wird direkt eingebunden. Ohne WPF-Referenzen kompiliert sie nur, solange sie frei von Oberflächencode ist. -->
+    <Compile Include="..\..\src\ModernCalculator\Core\*.cs"><Link>Core\%(Filename)%(Extension)</Link></Compile>
+    <Compile Include="..\..\src\ModernCalculator\Services\*.cs"><Link>Services\%(Filename)%(Extension)</Link></Compile>
+    <Compile Include="..\..\src\ModernCalculator\ViewModels\*.cs"><Link>ViewModels\%(Filename)%(Extension)</Link></Compile>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
